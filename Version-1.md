@@ -1,0 +1,127 @@
+# 🎭 Daily Avatar Rotator
+
+репозиторий для хранения файлов взаимодействия с Git Hub Gist / создание динамически сменяемых аватаров для профиля Git Hub
+
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
+![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+![Automated](https://img.shields.io/badge/automated-avatar%20rotation-green?style=for-the-badge)
+
+## ✨ О проекте
+
+**Daily Avatar Rotator** - это автоматизированная система, которая ежедневно обновляет аватарку вашего GitHub профиля, выбирая случайное изображение из вашей коллекции.
+
+### 🎯 Особенности
+
+- 🔄 **Автоматическая смена** аватара каждый день
+- 🎲 **Случайный выбор** из вашей коллекции изображений
+- ⚡ **Простая настройка** через GitHub Actions
+- 📱 **Поддержка** PNG, JPG, JPEG форматов
+- 🔧 **Ручной запуск** в любое время
+
+## 🚀 Быстрый старт
+
+### 1. Подготовка репозитория
+
+```bash
+git clone https://github.com/ваш-username/ваш-репозиторий.git
+cd ваш-репозиторий
+mkdir avatars
+# Добавьте ваши изображения в папку avatars/
+```
+
+### 2. Настройка Secrets
+
+1. Перейдите в **Settings** → **Secrets and variables** → **Actions**
+2. Нажмите **New repository secret**
+3. Добавьте:
+   - **Name**: `PERSONAL_ACCESS_TOKEN`
+   - **Value**: [ваш GitHub Personal Access Token](https://github.com/settings/tokens)
+
+> 🔐 Токен должен иметь права: `user` (полный контроль профиля)
+
+### 3. Структура проекта
+
+```
+📁 ваш-репозиторий/
+├── 📁 .github/
+│   └── 📁 workflows/
+│       └── 📄 update-avatar.yml    # Workflow файл
+├── 📁 avatars/                     # Папка с аватарками
+│   ├── 🖼️ avatar1.png
+│   ├── 🖼️ avatar2.jpg
+│   └── 🖼️ avatar3.png
+└── 📄 README.md                    # Этот файл
+```
+
+## ⚙️ Конфигурация
+
+### Расписание смены аватара
+
+Workflow настроен на ежедневную смену в **00:00 UTC**. Вы можете изменить расписание в файле `.github/workflows/update-avatar.yml`:
+
+```yaml
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Ежедневно в полночь
+    # - cron: '0 */6 * * *'  # Каждые 6 часов
+    # - cron: '0 9 * * *'    # Каждый день в 9:00 утра
+```
+
+### Поддерживаемые форматы
+
+- ✅ PNG (.png)
+- ✅ JPEG (.jpg, .jpeg)
+- ✅ Рекомендуемый размер: 500×500px
+- ✅ Максимальный размер: 1MB
+
+## 🎨 Добавление новых аватарок
+
+Просто добавьте новые изображения в папку `avatars/` и закоммитьте изменения:
+
+```bash
+# Добавляем новые изображения
+cp /path/to/your/image.png avatars/
+
+# Коммитим изменения
+git add avatars/image.png
+git commit -m "feat: add new avatar"
+git push
+```
+
+## 🔧 Ручной запуск
+
+1. Перейдите во вкладку **Actions**
+2. Выберите **Update Avatar from Repository**
+3. Нажмите **Run workflow**
+4. Выберите ветку и нажмите **Run workflow**
+
+## 📊 Статус
+
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Gabryelf/Daily-Avatar-Rotator/update-avatar.yml?label=Avatar%20Update&style=for-the-badge)
+
+**Последнее обновление:**  
+![Last Update](https://img.shields.io/badge/dynamic/json?url=https://api.github.com/repos/Gabryelf/Daily-Avatar-Rotator/actions/workflows/update-avatar.yml/runs&label=last%20update&query=%24.workflow_runs[0].updated_at&style=for-the-badge)
+
+## 🤝 Contributing
+
+Хотите улучшить проект? Отлично!
+
+1. Форкните репозиторий
+2. Создайте feature branch: `git checkout -b feature/amazing-feature`
+3. Закоммитьте изменения: `git commit -m 'Add amazing feature'`
+4. Запушьте ветку: `git push origin feature/amazing-feature`
+5. Создайте Pull Request
+
+## 📝 Лицензия
+
+Этот проект распространяется под лицензией MIT. См. файл [LICENSE](LICENSE) для подробностей.
+
+## ⭐ Поддержка
+
+Если проект вам понравился, поставьте звезду ⭐!
+
+---
+
+**Сделано с ❤️ и GitHub Actions**
+
+*Автоматизируйте вашу цифровую идентичность!*
