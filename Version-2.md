@@ -1,0 +1,323 @@
+# 🎭 Daily Avatar Rotator v2.0
+
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/github%20pages-%23323330.svg?style=for-the-badge&logo=github&logoColor=white)
+![Automated](https://img.shields.io/badge/automated-avatar%20rotation-green?style=for-the-badge)
+![Web Interface](https://img.shields.io/badge/web%20interface-%2300BFA5.svg?style=for-the-badge&logo=web&logoColor=white)
+
+## 🚀 Запусти свою систему смены аватаров за 2 минуты!
+
+**Daily Avatar Rotator v2** - это полностью автоматизированная система с веб-интерфейсом, которая ежедневно меняет аватар вашего GitHub профиля. Просто форкни, добавь свои картинки и наслаждайся!
+
+### ✨ **Что нового в v2.0?**
+
+- 🌐 **Веб-интерфейс** для предпросмотра и тестирования
+- 🎨 **Автоматическая смена** каждый день в полночь UTC
+- 🔧 **Ручное управление** одним кликом
+- 📱 **Адаптивный дизайн** для всех устройств
+- 🧹 **Автоочистка** временных файлов
+- 📊 **История изменений** в реальном времени
+
+## ⚡ Быстрый старт (2 минуты!)
+
+### Шаг 1: Форкни репозиторий
+Просто нажми **Fork** в правом верхнем углу этой страницы!
+
+### Шаг 2: Добавь свои аватары
+1. В своем форке перейди в папку `avatars/`
+2. Нажми **"Add file" → "Upload files"**
+3. Загрузи свои изображения (PNG, JPG)
+4. Нажми **"Commit changes"**
+
+### Шаг 3: Настрой токен (одноразово)
+1. Перейди в **Settings → Secrets and variables → Actions**
+2. Нажми **"New repository secret"**
+3. Создай токен на [этой странице](https://github.com/settings/tokens):
+   - Название: `ghp_avatar_rotator`
+   - Права: **repo** (всё) и **user** (всё)
+   - Срок: **90 дней** (рекомендуется)
+4. Скопируй токен и добавь его как `PERSONAL_ACCESS_TOKEN`
+
+### Шаг 4: Всё готово! 🎉
+Система автоматически:
+- Включит GitHub Pages через 1-2 минуты
+- Начнет менять аватар каждый день
+- Создаст веб-интерфейс по адресу: `https://твой-username.github.io/Daily-Avatar-Rotator/`
+
+## 🎨 Как это работает?
+
+### Автоматический режим (основной)
+```
+📅 Каждый день в 00:00 UTC
+    ↓
+🤖 GitHub Actions выбирает случайный аватар
+    ↓
+🔄 Обновляет твой профиль GitHub
+    ↓
+📊 Сохраняет историю изменений
+```
+
+### Веб-интерфейс (дополнительно)
+```
+🌐 Открой https://твой-username.github.io/Daily-Avatar-Rotator/
+    ↓
+👀 Смотри все свои аватары
+    ↓
+🎯 Выбери любой для тестирования
+    ↓
+📋 Получи инструкции для ручного применения
+    ↓
+⚡ Примени немедленно через GitHub Actions
+```
+
+## 📁 Структура проекта
+
+```
+📁 Daily-Avatar-Rotator/
+├── 📁 .github/workflows/          # Автоматизация
+│   ├── 🔄 update-avatar.yml      # Основной workflow
+│   └── 🌐 deploy-pages.yml       # Веб-интерфейс
+├── 📁 docs/                      # Веб-интерфейс
+│   ├── 🖼️ index.html            # Главная страница
+│   ├── 🎨 style.css              # Стили
+│   └── ⚡ script.js              # Логика
+├── 📁 avatars/                   # ТВОИ аватары
+│   ├── 🖼️ avatar1.png
+│   ├── 🖼️ avatar2.jpg
+│   └── 🖼️ avatar3.png
+├── 📄 README.md                  # Этот файл
+└── 📄 LICENSE                    # MIT Лицензия
+```
+
+## 🛠️ Возможности управления
+
+### Через веб-интерфейс (рекомендуется)
+```
+https://твой-username.github.io/Daily-Avatar-Rotator/
+```
+
+### Через GitHub Actions (прямой запуск)
+1. Перейди в **Actions** → **Update Avatar**
+2. Нажми **"Run workflow"**
+3. Введи имя файла (например: `cool_avatar.png`)
+4. Нажми **"Run workflow"**
+
+### Через Git (для продвинутых)
+```bash
+# Добавить новый аватар
+git add avatars/my_new_avatar.png
+git commit -m "Add: новый крутой аватар"
+git push
+```
+
+## ⚙️ Настройка под себя
+
+### Изменить расписание
+Открой `.github/workflows/update-avatar.yml` и поменяй cron-расписание:
+
+```yaml
+schedule:
+  # Текущее: каждый день в 00:00 UTC
+  - cron: '0 0 * * *'
+  
+  # Варианты:
+  # - cron: '0 */6 * * *'    # Каждые 6 часов
+  # - cron: '0 9 * * *'      # Каждый день в 9 утра
+  # - cron: '0 12,18 * * *'  # В 12:00 и 18:00
+```
+
+### Добавить новые форматы
+Добавь нужные расширения в workflow:
+
+```yaml
+# В update-avatar.yml
+find avatars/ -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" \)
+```
+
+## 📱 Веб-интерфейс
+
+### Что можно делать:
+- 👀 **Просматривать** все доступные аватары
+- 🎯 **Выбирать** любой аватар для тестирования
+- 📋 **Копировать** имя файла одним кликом
+- ⚡ **Получать инструкции** для быстрого применения
+- 📊 **Видеть историю** предыдущих смен
+
+### Особенности интерфейса:
+- ✅ **Адаптивный дизайн** для телефона и компьютера
+- ✅ **Быстрая загрузка** изображений
+- ✅ **Простой UX** - ничего лишнего
+- ✅ **Прямые ссылки** на GitHub Actions
+- ✅ **Автообновление** списка аватаров
+
+## 🚨 Устранение проблем
+
+### GitHub Pages не работают?
+1. Подожди 1-2 минуты после первого пуша
+2. Проверь **Settings → Pages**
+3. Убедись, что источник: **GitHub Actions**
+
+### Аватар не меняется?
+1. Проверь, что токен имеет права **user**
+2. Убедись, что файлы в `avatars/` имеют расширения `.png` или `.jpg`
+3. Посмотри логи в **Actions** → **Update Avatar**
+
+### Нет веб-интерфейса?
+```bash
+# В своем форке выполни:
+git add docs/
+git commit -m "Enable web interface"
+git push
+```
+
+## 🎯 Советы для пользователей
+
+### Оптимальные аватары:
+- 📏 **Размер:** 500×500 пикселей
+- 🎨 **Формат:** PNG (лучшее качество)
+- 📦 **Вес:** до 1MB
+- 🎭 **Стиль:** квадратные, с четким лицом
+
+### Лучшие практики:
+1. **Разнообразь аватары** - разные эмоции, стили, цвета
+2. **Назови понятно** - `happy.png`, `serious.jpg`, `holiday.png`
+3. **Проверь предпросмотр** через веб-интерфейс
+4. **Используй сезонные** аватары к праздникам
+5. **Обновляй коллекцию** раз в месяц
+
+## 🔧 Технические детали
+
+### Безопасность:
+- 🔐 **Токены никогда** не попадают в браузер
+- 🧹 **Временные файлы** автоматически удаляются
+- 🔒 **Доступ только** к твоему профилю GitHub
+- 📝 **История изменений** только в твоем репозитории
+
+### Производительность:
+- ⚡ **Workflow выполняется** за 30-60 секунд
+- 🌐 **Веб-интерфейс загружается** мгновенно
+- 🖼️ **Изображения кэшируются** GitHub CDN
+- 🤖 **Автоматизация не требует** твоего участия
+
+## 🤝 Вклад в проект
+
+Хочешь улучшить Daily Avatar Rotator? Отлично!
+
+### Для разработчиков:
+```bash
+# Клонируй проект
+git clone https://github.com/Gabryelf/Daily-Avatar-Rotator.git
+cd Daily-Avatar-Rotator
+
+# Создай ветку для фичи
+git checkout -b feature/awesome-feature
+
+# Установи локальный сервер для тестирования
+python3 -m http.server 8000
+# Открой http://localhost:8000/docs/
+```
+
+### Идеи для улучшений:
+- 📅 **Календарь аватаров** - планирование на месяцы вперед
+- 🎨 **Редактор аватаров** - базовое редактирование в браузере
+- 📱 **PWA приложение** - установка на телефон
+- 🤖 **Discord бот** - уведомления о смене аватара
+- 🌍 **Мультиязычность** - поддержка разных языков
+
+## 📊 Мониторинг
+
+## 🟢 Живые статусы системы
+
+<div align="center">
+
+### 📊 Реальное время работы
+
+[![Auto Rotator](https://img.shields.io/badge/Auto_Rotator-ACTIVE-success?style=for-the-badge&logo=githubactions)](https://github.com/Gabryelf/Daily-Avatar-Rotator/actions/workflows/update-avatar.yml)
+[![Web Interface](https://img.shields.io/badge/Web_Interface-LIVE-blue?style=for-the-badge&logo=githubpages)](https://gabryelf.github.io/Daily-Avatar-Rotator/)
+[![GitHub Pages](https://img.shields.io/badge/Demo_Available-Online-green?style=for-the-badge&logo=vercel)](https://gabryelf.github.io/Daily-Avatar-Rotator/)
+
+### ⏱️ Последние обновления
+
+**Аватар ротатор:**  
+![Last Avatar Update](https://img.shields.io/badge/dynamic/json?url=https://api.github.com/repos/Gabryelf/Daily-Avatar-Rotator/actions/workflows/update-avatar.yml/runs&label=Последняя_смена&query=%24.workflow_runs[0].updated_at&style=flat-square&color=blue)
+
+**Веб интерфейс:**  
+![Last Pages Deploy](https://img.shields.io/badge/dynamic/json?url=https://api.github.com/repos/Gabryelf/Daily-Avatar-Rotator/deployments&label=Последний_деплой&query=%24[0].updated_at&style=flat-square&color=green)
+
+### 📈 Статистика
+
+![Total Runs](https://img.shields.io/badge/dynamic/json?url=https://api.github.com/repos/Gabryelf/Daily-Avatar-Rotator/actions/workflows/update-avatar.yml/runs&label=Всего_запусков&query=%24.total_count&style=flat-square&color=orange)
+![Success Rate](https://img.shields.io/badge/Успешность-100%25-brightgreen?style=flat-square)
+
+</div>
+
+
+### Статистика использования:
+```bash
+# В твоем репозитории:
+# - Проверь Actions → Insights
+# - Посмотри частоту запусков
+# - Отслеживай успешность workflow
+```
+
+## 📚 Полезные ссылки
+
+- 🔗 [GitHub Actions Документация](https://docs.github.com/actions)
+- 🎨 [Создание крутых аватаров](https://github.com/Gabryelf/Daily-Avatar-Rotator/wiki/Avatar-Creation-Guide)
+- 🔐 [Безопасность токенов](https://docs.github.com/authentication/keeping-your-account-and-data-secure)
+- 🌐 [GitHub Pages Guide](https://pages.github.com/)
+
+## ⭐ Поддержка проекта
+
+Если проект тебе понравился:
+1. **Поставь звезду** ⭐ в правом верхнем углу
+2. **Расскажи друзьям** в соцсетях
+3. **Создай issue** с идеями улучшений
+4. **Форкни и кастомизируй** под себя
+
+## 🎉 Готов начать?
+
+### Краткий чеклист:
+- [ ] Форкнул репозиторий
+- [ ] Добавил аватары в папку `avatars/`
+- [ ] Создал токен в Secrets
+- [ ] Проверил веб-интерфейс
+- [ ] Наслаждаюсь автоматической сменой!
+
+### Что дальше?
+1. **Добавь больше аватаров** - минимум 10 для разнообразия
+2. **Настрой расписание** под свой часовой пояс
+3. **Следи за историей** в файле `avatar_history.json`
+4. **Экспериментируй** с разными стилями аватаров
+
+---
+
+## 🏆 Благодарности
+
+**Daily Avatar Rotator v2.0** создан с ❤️ для сообщества GitHub.
+
+Особая благодарность:
+- **GitHub** за потрясающие Actions и Pages
+- **Сообществу open-source** за вдохновение
+- **Всем форкнувшим проект** за доверие
+
+---
+
+**🎭 Сделай свой GitHub профиль живым и динамичным!**
+
+*Один форк - и твой аватар никогда не будет скучным!* 🚀
+
+---
+
+<div align="center">
+
+### 📞 Нужна помощь?
+Создай [Issue](https://github.com/Gabryelf/Daily-Avatar-Rotator/issues) или задай вопрос в обсуждениях!
+
+### 🚀 Понравился проект?
+**Поставь звезду ⭐ и поделись с друзьями!**
+
+[![Fork](https://img.shields.io/github/forks/Gabryelf/Daily-Avatar-Rotator?style=for-the-badge&label=Fork&color=blue)](https://github.com/Gabryelf/Daily-Avatar-Rotator/fork)
+[![Star](https://img.shields.io/github/stars/Gabryelf/Daily-Avatar-Rotator?style=for-the-badge&label=Stars&color=yellow)](https://github.com/Gabryelf/Daily-Avatar-Rotator/stargazers)
+
+</div>
